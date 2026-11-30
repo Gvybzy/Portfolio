@@ -1,7 +1,29 @@
 // Featured project data — manually curated, sourced from actual repository
-// descriptions on github.com/Gvybzy. Update descriptions here if the repos change.
+// descriptions on github.com/Gvybzy.
 export const projects = [
-    {
+  {
+    name: "File-Integrity-Monitor",
+    category: "Security",
+    status: "COMPLETED",
+    technologies: [
+      "Python",
+      "Tkinter",
+      "SHA-256",
+      "HMAC-SHA256",
+      "JSON",
+      "Threading",
+      "Logging",
+      "Unit Testing"
+    ],
+    description:
+      "A Python-based desktop application that monitors file integrity using SHA-256 hashing and HMAC-SHA256 authentication to detect unauthorized file modifications, additions, and deletions.",
+    whatIBuilt:
+      "I built a desktop-based File Integrity Monitoring tool with a Tkinter GUI, authenticated file baselines, background scanning, security alerts, and an activity logging system.",
+    whatILearned:
+      "I practiced cryptographic hashing, HMAC authentication, file system operations, baseline verification, multithreading, exception handling, logging, and software testing.",
+    github: "https://github.com/Gvybzy/File-Integrity-Monitor",
+  },
+  {
     name: "Log-analyzer",
     category: "Security",
     status: "COMPLETED",
@@ -20,11 +42,11 @@ export const projects = [
     status: "Active",
     technologies: ["Batch", "Windows", "Document Processing"],
     description:
-        "A lightweight Windows toolkit designed to automate common system maintenance and troubleshooting tasks through simple batch scripts.",
+      "A lightweight Windows toolkit designed to automate common system maintenance and troubleshooting tasks through simple batch scripts.",
     whatIBuilt:
-        "A collection of batch-based utilities that automate Windows maintenance, system checks, cleanup tasks, and other practical troubleshooting functions.",
+      "A collection of batch-based utilities that automate Windows maintenance, system checks, cleanup tasks, and other practical troubleshooting functions.",
     whatILearned:
-        "Working with Windows command-line tools, writing batch scripts, automating repetitive system tasks, and understanding how basic system utilities interact with the Windows environment.",
+      "Working with Windows command-line tools, writing batch scripts, automating repetitive system tasks, and understanding how basic system utilities interact with the Windows environment.",
     github: "https://github.com/Gvybzy/WinFix-Toolkit",
   },
 ];
