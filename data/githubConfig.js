@@ -11,9 +11,8 @@ export const githubConfig = {
   // Manually selected projects shown in the Featured Projects section above.
   // Full details for these live in data/projects.js.
   featuredRepositories: [
+    "File-Integrity-Monitor",
     "Log-analyzer",
-    "ALICE-AI-Agent",
     "WinFix-Toolkit",
-    "Raspberry-Pi-Distance-Monitoring",
   ],
 };
