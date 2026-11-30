@@ -28,12 +28,6 @@ export const journey = [
 
 export const futureProjects = [
   {
-    name: "File Integrity Monitor",
-    tech: "Python",
-    description: "Explore hashing, file monitoring, and change detection.",
-    status: "PLANNED",
-  },
-  {
     name: "Network Monitoring Dashboard",
     tech: "Python + JavaScript + HTML/CSS",
     description: "Visualize network or simulated security data.",
