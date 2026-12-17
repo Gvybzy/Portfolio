@@ -168,22 +168,6 @@ body,.sidebar,.note,.tag,.skill-card,.repo-card,.contact-card,.project-row,.side
 ::view-transition-old(root){z-index:1}
 ::view-transition-new(root){z-index:2}
 
-/* Casual anti-selection / anti-drag protection */
-html, body, body * {
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  user-select: none;
-}
-input, textarea, [contenteditable="true"], [contenteditable="true"] * {
-  -webkit-user-select: text;
-  -moz-user-select: text;
-  user-select: text;
-}
-img, svg {
-  -webkit-user-drag: none;
-  user-drag: none;
-}
-
 /* Sidebar scroll fix */
 .sidebar {
   max-height: 100vh;
@@ -200,3 +184,66 @@ img, svg {
     max-height: calc(100vh - 58px);
   }
 }
+
+/* Education and certification cards */
+.info-card{border:1px solid var(--line);background:var(--panel);padding:20px;min-width:0}
+.card-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.info-card h3{font:600 18px var(--display)}
+.info-card p{color:var(--muted);font-size:13px;margin-top:8px}
+.info-card .card-sub{color:var(--about-text);font-size:14px}
+.card-link{display:inline-block;margin-top:12px;color:var(--accent);font-size:11px}
+.cert-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cert-image{display:block;width:100%;height:auto;margin-bottom:14px;border:1px solid var(--line)}
+.empty-state{border:1px dashed var(--line);padding:22px;color:var(--muted);font-size:13px}
+
+/* Experience */
+.section-note{color:var(--about-text);margin-bottom:20px;max-width:720px}
+.experience-card{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px}
+.experience-marker{color:var(--faint);font-size:10px;padding-top:2px}
+.card-label{display:block;color:var(--teal);font-size:10px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px}
+.experience-card .tags{margin-top:14px}
+
+/* Project details */
+.project-details{margin-top:14px}
+.project-details summary{width:max-content;cursor:pointer;color:var(--accent);font-size:11px}
+.project-details h4{font:600 13px var(--display);margin-top:16px}
+.project-details ul{margin:6px 0 0 18px;color:var(--muted);font-size:13px}
+.project-row .project-details p{margin:6px 0 0}
+.project-links{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:10px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:8px}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+
+/* Contact list */
+.contact-list{list-style:none;display:grid;gap:16px}
+.contact-list .mono{display:block}
+.contact-list a{overflow-wrap:anywhere}
+
+/* GitHub repository meta */
+.repo-meta{display:flex;justify-content:space-between;gap:10px;color:var(--faint);font:10px var(--mono)}
+.repo-lang{display:flex;align-items:center;gap:6px}
+.lang-dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+
+/* Accessibility */
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:50;padding:8px 12px;background:var(--panel);border:1px solid var(--accent);font:12px var(--mono)}
+.skip-link:focus{top:10px}
+.content:focus{outline:none}
+
+@media(max-width:850px){
+  section[id]{scroll-margin-top:58px}
+  /* Hidden while closed so off-screen links are not in the tab order. */
+  .sidebar{visibility:hidden;transition:transform .22s ease,visibility 0s .22s}
+  .sidebar.open{visibility:visible;transition:transform .22s ease}
+  .sidebar,.content,.project-main{min-width:0}
+  @supports (height:100dvh){.sidebar{height:calc(100dvh - 58px);max-height:calc(100dvh - 58px)}}
+  .cert-grid{grid-template-columns:1fr}
+  .project-links{flex-direction:row;justify-content:flex-start;align-items:center;gap:18px}
+}
+@media(prefers-reduced-motion:reduce){.sidebar,.sidebar.open{transition:none}}
+
+/* Keep sidebar dividers visible on short screens; the sidebar scrolls instead. */
+.side-inner{height:auto;min-height:100%}
+.side-inner>*{flex-shrink:0}
+.side-bottom{padding-top:18px}
+/* Stage 04 shares the "future" class with the future-projects block. */
+.timeline-item.future{margin-top:0;border-top:0;padding-top:0}

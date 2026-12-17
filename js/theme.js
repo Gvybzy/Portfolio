@@ -3,7 +3,8 @@ const STORAGE_KEY = "gvybzy-theme";
 export function initTheme() {
   const root = document.documentElement;
   const button = document.getElementById("theme-toggle");
-  const saved = localStorage.getItem(STORAGE_KEY);
+  let saved = null;
+  try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) { /* storage blocked */ }
   const initial = saved === "light" || saved === "dark" ? saved : "dark";
 
   root.dataset.theme = initial;
@@ -14,7 +15,7 @@ export function initTheme() {
 
     const apply = () => {
       root.dataset.theme = next;
-      localStorage.setItem(STORAGE_KEY, next);
+      try { localStorage.setItem(STORAGE_KEY, next); } catch (e) { /* storage blocked */ }
       updateButton(button, next);
     };
 
@@ -42,6 +43,7 @@ export function initTheme() {
 }
 
 function updateButton(button, theme) {
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#f7f6f3" : "#0b0d10");
   if (!button) return;
 
   const light = theme === "light";

@@ -12,10 +12,11 @@
 <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
-<div class="mobile-topbar"><button id="sidebar-toggle" aria-label="Open navigation" aria-expanded="false">☰</button><span class="mono">Gvybzy</span><span class="mobile-status">● learning</span></div>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="mobile-topbar"><button id="sidebar-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button><span class="mono">Gvybzy</span><span class="mobile-status">● learning</span></div>
 <div class="layout">
   <aside id="sidebar" class="sidebar" aria-label="Portfolio sidebar"></aside>
-  <main id="content" class="content"></main>
+  <main id="content" class="content" tabindex="-1"></main>
 </div>
 <script type="module" src="js/main.js"></script>
 </body>

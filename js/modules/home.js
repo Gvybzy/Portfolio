@@ -1,21 +1,12 @@
+import { esc, safeUrl } from "./utils.js";
+
 export function renderHome(profile) {
+  const resume = safeUrl(profile.resume);
   return `
-    <header class="hero" id="home">
-      <div class="container hero-inner">
-        <div>
-          <div class="eyebrow">Portfolio / 2026</div>
-          <h1>BSIT Student<br /><span class="accent">Deliberately moving toward cybersecurity.</span></h1>
-          <p class="hero-sub">${profile.heroSupport}</p>
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">View Projects</a>
-            <a href="${profile.github}" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">Open GitHub ↗</a>
-          </div>
-        </div>
-        <div class="status-panel" aria-label="Current status">
-          <div class="panel-head"><span class="led" aria-hidden="true"></span>status</div>
-          ${profile.statusBlock.map(row => `<div class="status-row"><span class="k">${row.label}</span><span class="v">${row.value}</span></div>`).join("")}
-        </div>
-      </div>
-      <div class="scroll-cue" aria-hidden="true"><span>scroll</span><span class="line"></span></div>
-    </header>`;
+  <section id="home" class="intro section-block">
+    <div class="eyebrow mono">/ portfolio</div>
+    <h1>BSIT Student.<br><span>Deliberately moving toward cybersecurity.</span></h1>
+    <p class="lede">${esc(profile.heroSupport)}</p>
+    <div class="quick-links"><a href="#projects">View projects ↓</a><a href="${esc(profile.github)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>${resume ? `<a href="${esc(resume)}" download>Download résumé (PDF)</a>` : ""}</div>
+  </section>`;
 }

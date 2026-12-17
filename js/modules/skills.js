@@ -1,18 +1,10 @@
+import { esc, tags, sectionHeading } from "./utils.js";
+
 export function renderSkills(skillCategories, currentlyLearning) {
   return `
-    <section id="skills">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">Skills</div>
-          <h2 class="section-title">Technical foundation</h2>
-          <p class="section-sub">What I currently work with — without invented proficiency percentages.</p>
-        </div>
-        <div class="skills-grid">
-          ${skillCategories.map(cat => `<div class="skill-card"><h3>${cat.title}</h3><ul>${cat.items.map(i => `<li>${i}</li>`).join("")}</ul></div>`).join("")}
-        </div>
-        <div class="subsection-label">Currently learning</div>
-        <p class="subsection-note">Areas I'm actively studying, not claiming as expertise.</p>
-        <div class="learning-strip">${currentlyLearning.map(item => `<span class="learning-chip">${item}</span>`).join("")}</div>
-      </div>
-    </section>`;
+  <section id="skills" class="section-block">
+    ${sectionHeading("skills", "My current technical foundation — no artificial percentages.")}
+    <div class="skill-grid">${skillCategories.map(c => `<div class="skill-card"><h3>${esc(c.title)}</h3><div class="tags">${tags(c.items)}</div></div>`).join("")}</div>
+    <div class="learning-box"><div><span class="mono">currently learning</span><h3>Building toward security.</h3></div><div class="tags">${tags(currentlyLearning)}</div></div>
+  </section>`;
 }

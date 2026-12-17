@@ -8,7 +8,7 @@ export function renderSidebar(profile) {
     <div class="side-rule"></div>
     <div class="side-label">Links</div>
     <nav class="side-nav" aria-label="Sections">
-      <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#github">GitHub</a><a href="#contact">Contact</a>
+      <a href="#about">About</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#certifications">Certifications</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#github">GitHub</a><a href="#contact">Contact</a>
     </nav>
     <div class="side-rule"></div>
     <div class="side-label">Currently learning</div>
@@ -28,7 +28,7 @@ export function renderSidebar(profile) {
     </div>
     <div class="side-rule"></div>
     <div class="side-label">GitHub</div>
-    <a class="side-github mono" href="${profile.github}" target="_blank" rel="noreferrer">@${profile.githubUsername} ↗</a>
+    <a class="side-github mono" href="${profile.github}" target="_blank" rel="noopener noreferrer">@${profile.githubUsername} ↗</a>
     <div class="side-bottom"><span class="mono">${profile.philosophy}</span></div>
   </div>`;
 }

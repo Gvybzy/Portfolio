@@ -5,7 +5,16 @@ export const profile = {
   direction: "Deliberately moving toward cybersecurity.",
   github: "https://github.com/Gvybzy",
   githubUsername: "Gvybzy",
-  education: "BSIT — Bachelor of Science in Information Technology",
+  education: {
+    university: "University of Eastern Pangasinan (UEP)",
+    program: "Bachelor of Science in Information Technology (BSIT)",
+    status: "Currently studying",
+    summary:
+      "Currently building a broad technical foundation through information technology, programming, databases, web development, and software projects.",
+  },
+
+  // Path to a real PDF, e.g. "assets/resume.pdf". While null, no download link is shown.
+  resume: null,
 
   heroSupport:
     "I'm a BSIT student building my technical foundation through programming, software projects, automation, databases, and web development — while deliberately developing toward a future in cybersecurity.",

@@ -1,21 +1,22 @@
+import { esc, safeUrl, sectionHeading } from "./utils.js";
+
+function row(label, href, text, external = true) {
+  const attrs = external ? ' target="_blank" rel="noopener noreferrer"' : "";
+  return `<li><span class="mono">${label}</span><a href="${esc(href)}"${attrs}>${esc(text)}</a></li>`;
+}
+
 export function renderContact(profile) {
-  const email = profile.contact.email;
-  const linkedin = profile.contact.linkedin;
+  // Unconfigured or malformed entries are simply left out.
+  const email = String(profile.contact?.email ?? "").trim();
+  const linkedin = safeUrl(profile.contact?.linkedin);
+  const rows = [
+    /^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(email) ? row("email", `mailto:${email}`, email, false) : "",
+    /^https:\/\/([a-z]+\.)?linkedin\.com\//i.test(linkedin) ? row("linkedin", linkedin, "LinkedIn profile ↗") : "",
+    safeUrl(profile.github) ? row("github", profile.github, `github.com/${profile.githubUsername} ↗`) : "",
+  ].join("");
   return `
-    <section id="contact" class="section-alt">
-      <div class="container">
-        <div class="contact-panel">
-          <div>
-            <div class="eyebrow">Contact</div>
-            <h2>Let's connect</h2>
-            <p>Reach out through GitHub, or add your email and LinkedIn later from <span class="mono">data/profile.js</span>.</p>
-          </div>
-          <div class="contact-list">
-            ${email ? `<div class="contact-row"><span class="k">email</span><a class="v linked" href="mailto:${email}">${email}</a></div>` : `<div class="contact-row"><span class="k">email</span><span class="v">[Add email]</span></div>`}
-            ${linkedin ? `<div class="contact-row"><span class="k">linkedin</span><a class="v linked" href="${linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>` : `<div class="contact-row"><span class="k">linkedin</span><span class="v">[Add LinkedIn]</span></div>`}
-            <div class="contact-row"><span class="k">github</span><a class="v linked" href="${profile.github}" target="_blank" rel="noopener noreferrer">github.com/${profile.githubUsername} ↗</a></div>
-          </div>
-        </div>
-      </div>
-    </section>`;
+  <section id="contact" class="section-block contact-section">
+    ${sectionHeading("contact", "For work, collaboration, or just to say hello.")}
+    <div class="contact-card"><ul class="contact-list">${rows}</ul></div>
+  </section>`;
 }

@@ -1,8 +1,7 @@
-function escapeHtml(value) {
-  const div = document.createElement("div");
-  div.textContent = value ?? "";
-  return div.innerHTML;
-}
+import { esc, sectionHeading } from "./utils.js";
+
+// In-memory cache so the API is called at most once per page load.
+let memoryCache = null;
 
 function timeAgo(dateString) {
   const date = new Date(dateString);
@@ -17,16 +16,19 @@ function timeAgo(dateString) {
 }
 
 function repoCard(repo) {
-  const language = repo.language ? `<span class="repo-lang"><span class="lang-dot"></span>${escapeHtml(repo.language)}</span>` : `<span class="repo-lang">No language listed</span>`;
   return `
-    <a class="repo-card repo-card-link" href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escapeHtml(repo.name)} on GitHub">
-      <div class="repo-card-top"><h4>${escapeHtml(repo.name)}</h4><span class="repo-arrow" aria-hidden="true">↗</span></div>
-      <p>${escapeHtml(repo.description) || "No description provided."}</p>
-      <div class="repo-meta">${language}<span class="repo-updated">updated ${timeAgo(repo.updated_at)}</span></div>
+    <a class="repo-card" href="${esc(repo.html_url)}" target="_blank" rel="noopener noreferrer">
+      <h3>${esc(repo.name)}</h3>
+      <p>${esc(repo.description || "No description provided.")}</p>
+      <div class="repo-meta">
+        <span class="repo-lang">${repo.language ? `<span class="lang-dot"></span>${esc(repo.language)}` : ""}</span>
+        <span class="repo-updated">updated ${timeAgo(repo.updated_at)}</span>
+      </div>
     </a>`;
 }
 
 async function fetchRepos(username) {
+  if (memoryCache) return memoryCache;
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 10000);
   try {
@@ -37,37 +39,21 @@ async function fetchRepos(username) {
     if (!response.ok) throw new Error(`GitHub API responded with ${response.status}`);
     const data = await response.json();
     if (!Array.isArray(data)) throw new Error("Unexpected GitHub API response.");
+    memoryCache = data;
     return data;
   } finally {
     clearTimeout(timeout);
   }
 }
 
-export function renderGithubSection(profile, projects, config) {
-  const featuredNames = new Set(config.featuredRepositories.map(name => name.toLowerCase()));
-  const featured = projects.filter(project => featuredNames.has(project.name.toLowerCase()));
+export function renderGithubSection(profile, featured) {
   return `
-    <section id="github">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">GitHub</div>
-          <h2 class="section-title">My GitHub</h2>
-          <p class="gh-intro">My GitHub is where I document the things I build, experiment with, and learn from. New public repositories can appear in the automatic list below.</p>
-        </div>
-        <div class="gh-subhead"><h3>Featured Projects</h3></div>
-        <div class="repo-grid">${featured.map(project => `
-          <a class="repo-card repo-card-link" href="${project.github}" target="_blank" rel="noopener noreferrer">
-            <div class="repo-card-top"><h4>${escapeHtml(project.name)}</h4><span class="repo-arrow" aria-hidden="true">↗</span></div>
-            <p>${escapeHtml(project.description)}</p>
-            <div class="repo-meta"><span class="repo-lang"><span class="lang-dot"></span>${escapeHtml(project.technologies[0] || "Project")}</span><span class="repo-updated">featured</span></div>
-          </a>`).join("")}</div>
-        <div class="gh-subhead gh-subhead-spaced"><h3>Other Repositories</h3></div>
-        <div id="gh-auto-repos"><div class="gh-state">loading repositories…</div></div>
-        <div class="gh-cta"><a class="btn btn-primary" href="${profile.github}" target="_blank" rel="noopener noreferrer">View GitHub Profile ↗</a></div>
-      </div>
-    </section>`;
+  <section id="github" class="section-block">
+    ${sectionHeading("github", `Featured work plus repositories pulled automatically from <a class="inline-link" href="${esc(profile.github)}" target="_blank" rel="noopener noreferrer">@${esc(profile.githubUsername)}</a>.`)}
+    <div class="github-featured"><div class="mini-label mono">featured</div><div class="repo-grid featured-grid">${featured.map(p => `<a class="repo-card" href="${esc(p.github)}" target="_blank" rel="noopener noreferrer"><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><span>View repository ↗</span></a>`).join("")}</div></div>
+    <div class="github-auto"><div class="mini-label mono">other public repositories</div><div id="gh-auto-repos"><div class="gh-state">loading repositories…</div></div></div>
+  </section>`;
 }
-
 export async function mountGithubRepos(container, config) {
   if (!container) return;
   container.innerHTML = `<div class="gh-state">loading repositories…</div>`;
